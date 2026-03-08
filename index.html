@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Original Demo Site by Frida Nyvall https://codepen.io/fridanyvall/pen/ZmKdqJ -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=upload" />
+    <title>Variable Font Test</title>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+
+        @font-face {
+            font-family: "Google Sans Flex";
+            src: url("GSFlex.woff2") format("woff2-variations"),
+                url("GSFlex.woff2")format("woff2");
+            font-display: fallback;
+            font-weight: 100 900;
+            font-stretch: 0% 200%;
+        }
+
+        body {
+            background-color: antiquewhite;
+            font-size: 1rem;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-family: "Google Sans Flex", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+            display: flex;
+            flex-direction: column;
+            margin: auto;
+        }
+
+        p {
+            --fontSize: 78px;
+            font-size: var(--fontSize);
+            --fontWeight: 550;
+            font-weight: var(--fontWeight);
+            --fontStretch: 100%;
+            font-stretch: var(--fontStretch);
+            --fontRound: "ROND" 100;
+            font-variation-settings: var(--fontRound);
+            background: antiquewhite;
+        }
+
+        main {
+            width: 100%;
+
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr auto;
+            padding: 1em;
+            box-sizing: border-box;
+        }
+
+        aside {
+            margin: 0;
+        }
+
+        input {
+            background: #642240;
+            /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+        }
+
+        .rangecontainer {
+            width: 100%;
+            line-height: 0;
+
+            input {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 100%;
+                height: 1.5em;
+                background-color: #642240;
+                opacity: 0.8;
+                transition: opacity 0.2s;
+                outline: transparent;
+                border-radius: 0.75em;
+            }
+
+            input:hover {
+                opacity: 1;
+            }
+
+            input::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 0.8em;
+                height: 3.5em;
+                background: #642240;
+                cursor: pointer;
+                border-radius: 1em;
+                border: 5px solid antiquewhite;
+                box-sizing: content-box;
+                transition: 0.1s;
+            }
+
+            input::-webkit-slider-thumb:active {
+                height: 4.5em;
+            }
+
+            input::-moz-range-thumb {
+                width: 0.8em;
+                height: 3.5em;
+                background: #642240;
+                cursor: pointer;
+                border-radius: 1em;
+                border: 5px solid antiquewhite;
+                box-sizing: content-box;
+                transition: 0.1s;
+            }
+
+            input::-moz-range-thumb:active {
+                height: 4.5em;
+            }
+        }
+
+        .fn-text {
+            grid-column: 1 / 2;
+            grid-row: 1 / 2;
+            margin: auto;
+            color: #6b505a;
+        }
+
+        .fn-horizontal {
+            grid-column: 1 / 2;
+            margin: 0 auto 1.5em;
+            max-width: (1220/16) + em;
+            display: grid;
+            grid-template-columns: (116/16) + em auto 1fr;
+            align-items: center;
+            grid-row-gap: 1.5em;
+            width: 100%;
+
+            label,
+            span {
+                color: #6b213c;
+            }
+
+            span {
+                margin-right: 1em;
+                font-weight: 700;
+            }
+
+        }
+
+        .uploadBtn {
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            border-radius: 50px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            background: #642240;
+            border: none;
+            transition: 0.2s;
+            box-shadow: 0px 5px 10px 1px rgba(0, 0, 0, 0.2);
+        }
+
+        .uploadBtn:active {
+            border-radius: 10px;
+            box-shadow: 0px 10px 10px 2px rgba(0, 0, 0, 0.2);
+            background: #9e3162;
+        }
+
+        .uploadText {
+            font-family: "Google Sans Flex", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+            color: antiquewhite;
+            font-weight: 500;
+            font-size: 20px;
+        }
+
+        a {
+            color: #642240;
+        }
+
+        a:active {
+            color: red;
+        }
+
+        a:visited {
+            color: purple;
+        }
+    </style>
+</head>
+
+<body>
+    <main role="main">
+        <p id="changingText" class="fn-text" contenteditable>Variable Font Demo</p>
+
+        <aside class="fn-horizontal">
+            <label for="fontWeight">font-weight: <span id="fontWeightOutput"></span></label>
+            <div class="rangecontainer">
+                <input type="range" id="fontWeight" name="fontWeight" min="100" max="900">
+            </div>
+            <label for="fontStretch">font-stretch: <span id="fontStretchOutput"></span></label>
+            <div class="rangecontainer">
+                <input type="range" id="fontStretch" name="fontStretch" min="25" max="150">
+            </div>
+            <label for="fontSize">font-size: <span id="fontSizeOutput"></span></label>
+            <div class="rangecontainer">
+                <input type="range" id="fontSize" name="fontSize" min="8" max="148">
+            </div>
+            <label for="fontRound">ROND: <span id="fontRoundOutput"></span></label>
+            <div class="rangecontainer">
+                <input type="range" id="fontRound" name="fontRound" min="0" max="100">
+            </div>
+            <input type="file" id="fontUpload" accept=".woff,.woff2" style="display: none;">
+        </aside>
+    </main>
+    <div style="display: flex;align-items: center;flex-direction: column;">
+        <button class="uploadBtn" onclick="document.getElementById('fontUpload').click()">
+            <span class="material-symbols-outlined" style="color: antiquewhite;padding-right: 10px;">
+                upload
+            </span>
+            <span class="uploadText">Upload custom web font</span>
+        </button>
+        <br>
+
+        <span>Original code by <a href="https://codepen.io/fridanyvall/pen/ZmKdqJ">fridanyvall</a></span>
+    </div>
+    <script>
+        function printValue(slider, output, clay, prefix, varName, suffix) {
+            const input = document.getElementById(slider);
+            const print = document.getElementById(output);
+            const result = document.getElementById(clay);
+
+            print.innerHTML = input.value;
+
+            input.oninput = function () {
+                print.innerHTML = this.value;
+                result.style.setProperty(varName, prefix + this.value + suffix);
+            };
+        } // printValue
+
+        printValue("fontWeight", "fontWeightOutput", "changingText", "", "--fontWeight", "");
+        printValue("fontStretch", "fontStretchOutput", "changingText", "", "--fontStretch", "%");
+        printValue("fontSize", "fontSizeOutput", "changingText", "", "--fontSize", "px");
+        printValue("fontRound", "fontRoundOutput", "changingText", "'ROND' ", "--fontRound", "");
+
+        document.getElementById("fontUpload").addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const blobUrl = URL.createObjectURL(file);
+            const fontName = "UserFont";
+
+            const style = document.createElement("style");
+            style.textContent = `
+                @font-face {
+                    font-family: '${fontName}';
+                    src: url('${blobUrl}');
+                }
+            `;
+
+            document.head.appendChild(style);
+
+            document.getElementById("changingText").style.fontFamily = fontName;
+        });
+    </script>
+</body>
+
+</html>
